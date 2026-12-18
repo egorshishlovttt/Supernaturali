@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supernaturali · Мониторинг академического риска</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f7fb;--ink:#1b2036;--muted:#6f7790;--line:#e6e8f0;--violet:#684be9;--soft:#f0edff;--teal:#0d9379;--red:#d53c5d;--nav:226px;--space:clamp(22px,2.45vw,44px);font:14px/1.45 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}button,select,input,textarea{font:inherit;color:inherit}button,a,select,input[type=range],summary{cursor:pointer}button,a{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;font-weight:600;padding:0;color:inherit;transition:background .15s,color .15s,border-color .15s}button:disabled{opacity:.45;pointer-events:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9579ff80;outline-offset:2px}
+svg{display:block;flex-shrink:0}h1{font-size:clamp(25px,2vw,32px);line-height:1.25;letter-spacing:-.85px}h2{font-size:18px;line-height:1.3;letter-spacing:-.38px}h3{font-size:15px;letter-spacing:-.2px}p{line-height:1.55}.sub,small{font-size:13px;color:var(--muted);font-weight:400}.sub{margin-top:5px}.num{font-variant-numeric:tabular-nums}.bold,b,strong{font-weight:650}.row,.between,.pair,.options,.stack,.tabbar,.brand,.user,.person,.legend,.field,.choice,.metricHead{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.row,.between,.options{flex-wrap:wrap}.stack{flex-direction:column;align-items:stretch;gap:18px}.push{margin-left:auto}.stack.tight{gap:10px}.grow{flex:1;min-width:0}.gap{gap:18px}.text{color:var(--violet);font-size:13px}.text:hover{color:#4225bc}.btn,.choice,select,.field,textarea{border:1px solid #dfe2ec;border-radius:10px;background:#fff;min-height:39px;font-size:13px;padding:8px 14px;box-shadow:0 1px 2px #15265b04}.btn:hover,.choice:hover,select:hover{background:#fafaff;border-color:#cfc9e8}.btn.primary{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 2px 4px #5534c019}.btn.primary:hover{background:#583bd4}.btn.lilac{background:var(--soft);color:var(--violet);border-color:transparent}.btn.tiny,.choice.tiny{min-height:32px;padding:5px 10px}.btn.danger{color:#ca3350}.ico{height:36px;width:36px;color:var(--muted);border-radius:9px;position:relative}.ico:hover{background:var(--soft);color:var(--violet)}.badge{font-weight:600;font-size:12px;color:var(--violet);padding:3px 9px;background:var(--soft);border-radius:7px}.field{padding:0 11px;gap:8px;color:#7a8098}.field input{border:0;outline:none;background:none;min-width:0;width:100%;color:var(--ink);height:36px}.field:focus-within{border-color:#8b76f0}input::placeholder,textarea::placeholder{color:#8a90a3}.choice{padding-right:11px;gap:10px;position:relative;white-space:nowrap;font-weight:600}.choice select{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0}.choice:focus-within{outline:2px solid #a997ff}.choice>svg:last-of-type{color:var(--muted)}.choice.flat{padding:4px 6px;border:0;box-shadow:none;background:transparent}
+aside{position:fixed;inset:0 auto 0 0;width:var(--nav);background:#191931;color:#c9c9dd;display:flex;flex-direction:column;padding:0 15px 14px;z-index:11;overflow-y:auto;overflow-x:hidden}.brand{font-size:20px;letter-spacing:-.58px;color:white;font-weight:700;height:76px;flex-shrink:0;margin:0 7px;gap:10px}.brand svg{width:35px;height:35px}aside nav{display:flex;flex-direction:column;gap:5px}aside nav a,aside nav button{border-radius:10px;padding:12px 14px;justify-content:flex-start;gap:13px;font-size:14px;font-weight:500;min-height:44px;text-align:left}aside nav a:hover,aside nav button:hover{background:#ffffff12;color:#fff}aside nav .on,aside nav .on:hover{background:#6b50ed;color:white;font-weight:600;box-shadow:0 4px 14px #0d0c260f}aside nav em{margin-left:auto;background:#ffffff17;color:inherit;font-size:12px;border-radius:7px;padding:1px 7px;font-style:normal}.caption{font-size:10.5px;letter-spacing:1.25px;text-transform:uppercase;font-weight:650;color:#8889a6;margin:30px 14px 11px}.tail{margin-top:auto;padding-top:25px}.tail nav{border-top:1px solid #ffffff17;padding-top:14px}.tail nav a,.tail nav button{font-size:13px;gap:11px;padding:10px 12px;min-height:38px}.tail .campus{margin:20px 12px 4px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600}.campus small{color:#989ab8;display:block;font-size:11px}.demo{border-radius:12px;background:linear-gradient(135deg,#302c56,#262642);padding:15px;margin-bottom:19px;font-size:12px;color:#b6b6d7;position:relative;isolation:isolate;overflow:hidden}.demo b{color:#eeeaff;font-size:13px;display:block;margin-bottom:4px}.demo svg{position:absolute;right:-19px;top:-12px;opacity:.64;z-index:-1}.demo p{max-width:135px;line-height:1.45}
+.content{margin-left:var(--nav)}header{background:white;border-bottom:1px solid var(--line);padding:0 var(--space);height:72px;display:flex;align-items:center;gap:14px;position:relative;z-index:5}.context{display:flex;align-items:center;gap:13px}.context .choice{font-size:14px}.context>span{color:var(--muted);font-size:13px}.divider{height:30px;width:1px;background:var(--line);margin:0 6px}.user{text-align:left;line-height:1.35}.user small,.person small{display:block;font-size:12px;margin-top:2px}.avatar{display:inline-grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;font-size:12px;font-weight:700;color:var(--av);background:var(--ab);letter-spacing:-.3px}.user .avatar{width:38px;height:38px;font-size:13px}.user svg,.context>svg{color:var(--muted)}.panel{position:absolute;right:var(--space);top:62px;z-index:7;width:318px;max-width:94vw;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 38px #19234522;padding:10px}.panel h3{padding:9px}.panel button{display:flex;padding:10px 9px;border-radius:9px;width:100%;text-align:left;justify-content:flex-start}.panel button:hover{background:var(--bg)}.panel .person{font-size:13px}.panel .on{background:#f6f4ff;color:var(--violet)}.panel .sub{font-size:12px;padding:8px}.ping{position:absolute;border-radius:50%;top:5px;right:6px;width:9px;height:9px;background:var(--red);border:1.5px solid white}
+main{padding:26px var(--space) 45px;max-width:1650px;margin:0 auto}.heading{margin-bottom:22px;gap:14px}.heading p{font-size:13px;color:var(--muted);margin-top:5px}.card,.stat{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #19233f03;min-width:0}.card{padding:21px 23px}.card.edge{padding:0;overflow:hidden}.pad{padding:20px 23px}.grid4,.grid2,.split{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1.65fr) minmax(345px,1fr)}.stat{padding:18px 19px;display:block;text-align:left;font-weight:400;position:relative;overflow:hidden}.stat:is(button):hover{border-color:#c3b7ff;box-shadow:0 3px 15px #654fe60d}.tile{height:34px;width:34px;display:inline-grid;place-items:center;border-radius:10px;color:var(--tone);background:var(--tint);flex-shrink:0}.metricHead{color:#535c76;font-size:13px;font-weight:550}.stat strong{display:block;font-size:30px;line-height:1.15;letter-spacing:-1px;margin-top:11px}.stat small{display:block;font-size:12px;line-height:1.4;margin-top:7px}.stat .spark{position:absolute;right:14px;bottom:26px;width:35%;height:44px}.up{color:var(--red)}.down{color:var(--teal)}.neutral{color:var(--muted)}.change{display:inline-flex;gap:3px;align-items:center;font-weight:600;font-size:12.5px;white-space:nowrap}.legend{flex-wrap:wrap;gap:17px;font-size:12.5px;color:#5e657d}.dot{display:inline-block;vertical-align:middle;width:9px;height:9px;border-radius:50%;background:var(--tone);margin-right:7px}.chartTop{min-height:33px}.chartBox{margin-top:14px;position:relative}.chartBox>.plot{width:100%;height:198px;overflow:visible}.plot text{fill:#82889e;font:11.5px 'Segoe UI',Arial,sans-serif}.plot .hit{fill:transparent;cursor:crosshair}.plot .hit:hover,.plot .hit:focus{fill:#7050df08}.plot .hit:focus{outline:none}.lineLegend{margin-top:12px}.donutwrap{display:flex;align-items:center;justify-content:space-around;gap:20px;min-height:190px;margin:16px 0 12px}.ring{width:47%;max-width:194px;aspect-ratio:1;position:relative}.ring svg{width:100%}.ring>div{position:absolute;inset:0;display:grid;align-content:center;text-align:center}.ring b{font-size:29px;letter-spacing:-.8px;line-height:1.3}.ring small{font-size:12px}.donutlegend{flex:1;min-width:140px}.donutlegend button{display:flex;width:100%;justify-content:flex-start;white-space:nowrap;font-weight:450;color:#565e76;gap:0;font-size:13px;padding:9px 2px;border-radius:6px}.donutlegend button:hover{background:var(--bg)}.donutlegend b{margin-left:auto;color:var(--ink);font-weight:650}.cardbottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:var(--muted)}.dist{display:flex;flex-direction:column}.chartBox .plot.small{height:166px}#tip{position:fixed;pointer-events:none;background:#21223a;color:white;padding:11px 14px;box-shadow:0 4px 20px #10143826;font-size:12px;line-height:1.85;border-radius:10px;z-index:15}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}td,th{border-bottom:1px solid #eceef4;padding:13px 15px}td:first-child,th:first-child{padding-left:23px}td:last-child,th:last-child{padding-right:23px}tr:last-child td{border-bottom:none}th{color:#777e95;background:#f9fafe;font-size:12px;font-weight:550;padding-block:11px;border-top:1px solid #eff0f6}th button{font-size:inherit;font-weight:inherit;gap:5px}th button:hover,th button.sorted{color:var(--violet)}tr[data-open]{cursor:pointer}tr[data-open]:hover{background:#faf9ff}.person{text-align:left;justify-content:start;line-height:1.3;min-width:0;font-size:13.5px}.person small{color:#858ba1;font-size:11.5px}.tag{display:inline-flex;align-items:center;border-radius:7px;padding:4px 9px;font-weight:600;font-size:12px;background:var(--tint);color:var(--tone);white-space:nowrap}.tag .dot{width:6px;height:6px;margin-right:6px}.riskNum{font-size:14px;font-weight:650}.track{background:#f0f1f6;border-radius:5px;height:5px;width:58px;overflow:hidden}.track>i{display:block;border-radius:5px;height:100%;background:var(--tone)}.micro{width:72px;height:29px}.toolbar{gap:12px;padding:16px 20px}.toolbar .field{min-width:190px;flex:1;max-width:370px}.empty{display:flex;align-items:center;flex-direction:column;text-align:center;gap:12px;padding:44px 18px}.empty>svg{color:#9c8aea}.foot{border-top:1px solid var(--line);padding:13px 21px;font-size:13px;color:var(--muted)}.pager{display:flex;gap:4px}.pager button{border-radius:8px;padding:5px;min-width:31px;min-height:31px}.pager button:hover,.pager .on{background:var(--soft);color:var(--violet)}.tabbar{gap:3px;padding:4px;background:#ebedf5;border-radius:11px;width:fit-content;max-width:100%;overflow:auto}.tabbar button{white-space:nowrap;border-radius:8px;color:#686f86;font-weight:550;padding:7px 13px;font-size:13px}.tabbar .on{background:white;box-shadow:0 1px 4px #2834550c;color:var(--violet)}.signal{display:flex;gap:11px;align-items:center;background:#fff5e2;color:#955310;padding:14px 18px;border-radius:12px;font-size:13px;margin-bottom:16px}.signal.good{background:#e5f9f3;color:#107859}.signal.info{background:#efedff;color:#5543b4;margin:0}.signal svg{align-self:flex-start}.back{margin-bottom:18px;color:var(--muted);font-weight:500;font-size:13px}.back:hover{color:var(--violet)}.infoRow{display:flex;align-items:center;gap:12px;padding:13px 0;text-align:left;border-top:1px solid var(--line);font-size:13px}.infoRow:first-child{border-top:0}.infoRow>div:first-child{min-width:0;flex:1}.infoRow p{overflow-wrap:anywhere}.watch{color:var(--violet)}.watch svg{fill:#e1dbff}dialog{color:var(--ink);width:min(490px,92vw);border:0;border-radius:18px;padding:24px;box-shadow:0 12px 90px #11172d35;max-height:88dvh}dialog::backdrop{background:#14162e66;backdrop-filter:blur(3px)}textarea{resize:vertical;min-height:95px;width:100%}label.control{display:flex;flex-direction:column;gap:6px;font-weight:550;font-size:13px}label.control input:not([type=range]){border:1px solid var(--line);padding:10px;border-radius:9px}input[type=range]{accent-color:var(--violet);width:100%;margin:8px 0}#toast{position:fixed;bottom:22px;left:50%;z-index:16;transform:translateX(-50%);background:#20203d;color:white;font-size:13px;border-radius:11px;box-shadow:0 4px 25px #10163822;padding:13px 21px;max-width:90vw;width:max-content}#toast:empty{display:none}.huge{font-size:34px;letter-spacing:-1px;font-weight:650}.login{display:grid;place-items:center;min-height:100dvh;background:radial-gradient(ellipse at 90% 10%,#5338ab,transparent 50%),radial-gradient(ellipse at 0 100%,#333978,transparent 60%),#171931;padding:25px}.login>div{max-width:450px;width:100%}.login .brand{justify-content:center}.login .card{padding:30px}.login button.person{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px}.login button.person:hover{background:var(--soft)}.login h1{font-size:24px}.hidden,.mobile{display:none}.sim{border-radius:13px;background:var(--bg);padding:17px}.smallnote{color:var(--muted);font-size:12px;line-height:1.55}.noteText{white-space:pre-wrap;overflow-wrap:anywhere}.listgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px}.sep{height:1px;background:var(--line)}.kpis .stat{padding:16px}.kpis strong{font-size:25px}.line{border-left:3px solid var(--violet);padding-left:13px}.right{text-align:right}
+@media(min-width:1550px){:root{--nav:248px}.chartBox>.plot{height:235px}.donutwrap{margin-block:24px}.stat{padding:21px 24px}.grid4,.stack,.split,.grid2{gap:22px}.stack.tight{gap:10px}}
+@media(max-width:1310px){:root{--nav:206px}.brand{font-size:18px;margin:0 3px}.grid4,.grid2,.split,.stack{gap:14px}.stat{padding:16px}.card{padding:18px}.card.edge{padding:0}.stat .spark{width:30%;height:37px;right:10px;bottom:41px}.metricHead{font-size:12.5px;gap:8px}.donutwrap{gap:12px}.donutlegend button{font-size:12px}.donutlegend{min-width:133px}.ring{width:45%}td,th{padding-inline:11px}aside{padding-inline:12px}.split{grid-template-columns:minmax(0,1.55fr) minmax(333px,1fr)}.sideHide{display:none}}
+@media(max-width:1110px){:root{--nav:0px}aside{width:226px;transform:translateX(-105%)}aside.open{transform:none}.mobile{display:inline-flex}.scrim{position:fixed;inset:0;background:#10183166;z-index:10}.context>span{display:none}}
+@media(max-width:840px){:root{--space:17px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.split{grid-template-columns:1fr}.dist .donutwrap{justify-content:center;gap:34px;margin:8px 0 15px;min-height:150px}.dist .ring{width:150px}.donutlegend{max-width:215px}.user>div,.user>svg,.context .desk,.desk{display:none}header{gap:6px;height:64px}.panel{top:56px}main{padding-top:20px}.heading{margin-bottom:18px}.choice{padding:7px 9px}.stat .spark{width:37%;bottom:34px}.card,.stat{border-radius:13px}.heroTxt{font-size:23px}}
+@media(max-width:570px){:root{--space:12px}.heading h1{font-size:23px}.heading .options{width:100%}.heading .options>*:last-child{margin-left:auto}.grid4{gap:10px}.stat,.kpis .stat{padding:13px}.stat strong{font-size:23px}.stat .spark{width:30%;height:32px;bottom:37px}.stat small{font-size:11px}.metricHead{font-size:12px;gap:6px}.tile{width:26px;height:26px;border-radius:8px}.tile svg{width:16px}.card{padding:15px}.card.edge{padding:0}h2{font-size:16px}.pad{padding:16px}.chartBox>.plot{height:174px}.dist .donutwrap{gap:15px}.dist .ring{width:42%}.ring b{font-size:24px}.donutlegend{min-width:133px}.legend{gap:9px;font-size:11px}.btn{padding:8px 11px}.choice{font-size:12px}.context{gap:5px}.context .choice{font-size:13px}.context>svg{display:none}.person{font-size:13px}td:first-child,th:first-child{padding-left:15px}.narrowHide{display:none}.toolbar{padding:13px;gap:9px}.toolbar .field{flex:1 0 100%;max-width:none}.toolbar .choice{flex:1}.foot{padding:13px}.tabbar button{padding:7px 10px;font-size:12px}.panel{right:3vw}.change{font-size:12px}.detailHeading .options{gap:6px}.detailHeading h1{font-size:20px}.compact td,.compact th{padding:10px 7px}.compact .person .avatar,.compact .track{display:none}.compact .riskNum{font-size:13px}.compact .person{font-size:12.5px}.compact .micro{width:48px}.compact th:first-child,.compact td:first-child{padding-left:12px}.chartTop .choice{font-size:11px}.cardbottom .text{font-size:12px}.chartTop{gap:4px}.stat .change{font-size:11px}}
+@media print{aside,header,.options,.foot,.toolbar,.tabbar,.ico,.btn,.text,.choice,.back,#toast,#tip,dialog,.mobile,.noPrint{display:none!important}:root{--nav:0px;background:#fff}.content,main{padding:0;margin:0}.card,.stat{box-shadow:none;break-inside:avoid}.edge{break-inside:auto}.card.edge,.scroll{overflow:visible}tr{break-inside:avoid}.stack{display:block}.card,.grid4{margin-bottom:12px}.split{display:block}.sideHide{display:none}th,td{font-size:11px;padding:7px}.person{font-size:12px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.stat .spark{display:none}*{print-color-adjust:exact}.plot{max-width:100%}.printOnly{display:block!important}body{zoom:.85}}
+.printOnly{display:none}
+
+@media(max-width:570px){.tabbar{flex-wrap:wrap}.choice select{max-width:100%}.card .choice{max-width:100%;white-space:normal}.stack .between>.choice{overflow-wrap:anywhere}.tag{white-space:normal}.infoRow .text{font-size:11px}.infoRow .tag{font-size:11px}.metricHead{line-height:1.2}.chartTop{min-height:32px}.heading .options{gap:5px}.heading .options .choice{font-size:12px}.grid4.kpis .stat small{line-height:1.35}.stat small{display:flex;align-items:center;gap:3px;flex-wrap:wrap}}
+@media(max-width:360px){.stat .spark{display:none}.stat{padding:11px}.heading .options .choice{font-size:11px}.metricHead{font-size:11px}.card{padding:12px}.card.edge{padding:0}.btn{font-size:12px}.ring b{font-size:21px}.chartTop h2{font-size:14px}.infoRow{flex-wrap:wrap}.infoRow>.right{text-align:left}.divider{display:none}}
+@media print{.printOnly{display:block!important}.stack>.card{margin-bottom:15px}.lineLegend .choice{display:none!important}.cardbottom{display:none}.signal{break-inside:avoid}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card.edge{padding:0}.plot{height:170px!important}.chartBox{margin-top:4px}}
+
+@media print{table .text[data-act="date"]{display:inline-flex!important;color:var(--ink);font-size:11px}.infoRow{break-inside:avoid}.card:has(.infoRow){break-inside:auto}.printHidden{display:none}}
+@media(max-width:570px){.compact .person{white-space:normal}.compact td:first-child{max-width:132px}}
+
+</style></head>
+<body><div id="root"></div><dialog id="dialog"></dialog><div id="toast" role="status"></div><div id="tip" hidden></div>
+<!-- Icons by Lucide. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<script>
+'use strict';
+const icons={"LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","UserRoundCheck":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","ChartPie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","KeyRound":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Minus":"<path d=\"M5 12h14\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","ArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","CalendarClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","ChartColumn":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ChevronsUpDown":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","CircleDot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","BookMarked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","ArrowUpFromLine":"<path d=\"m18 9-6-6-6 6\"/><path d=\"M12 3v14\"/><path d=\"M5 21h14\"/>","CircleUserRound":"<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\"/><circle cx=\"12\" cy=\"11\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","NotepadText":"<path d=\"M8 2v4\"/><path d=\"M12 2v4\"/><path d=\"M16 2v4\"/><rect width=\"16\" height=\"18\" x=\"4\" y=\"4\" rx=\"2\"/><path d=\"M8 10h6\"/><path d=\"M8 14h8\"/><path d=\"M8 18h5\"/>"},model={
+  "weights": [
+    -2.1106937682279003,
+    1.187909497828436,
+    0.7803147394239868,
+    0.9922245943589874
+  ],
+  "train": 800,
+  "test": 200,
+  "tp": 42,
+  "fp": 31,
+  "fn": 15,
+  "tn": 112,
+  "f1": 0.6461538461538462
+},testSet=[[48,18,0.4,0],[70,46,-1.3,1],[92,80,-0.4,0],[98,85,-0.2,0],[83,73,-1.3,0],[84,30,0.4,1],[96,44,-1.4,1],[81,92,0.8,0],[38,62,0.3,0],[46,44,0,0],[81,27,1.1,0],[97,40,0.5,0],[61,52,-0.1,0],[48,59,-1,1],[72,35,-0.2,1],[36,24,0.2,0],[72,70,-1.4,1],[57,70,0.2,0],[35,23,0.5,0],[61,49,-1,0],[73,96,-1.1,0],[73,43,-0.6,1],[55,50,1,0],[95,100,1.1,0],[53,68,-0.5,1],[54,84,-1.4,1],[61,91,1.1,0],[71,43,0.3,0],[71,48,0.2,0],[63,43,1.1,0],[71,62,-0.9,0],[57,29,-0.1,1],[63,43,0.6,0],[98,93,-0.2,0],[47,64,-0.6,0],[100,42,0.6,0],[61,87,-1.3,0],[44,95,0.1,0],[78,78,-1.4,0],[54,52,-1.5,1],[81,63,0.9,0],[37,23,-1,1],[83,59,-0.2,0],[97,90,0.7,0],[65,56,-0.6,1],[98,19,-0.9,0],[79,27,-0.5,0],[38,82,-0.8,1],[58,96,-0.5,0],[87,37,0.7,0],[73,98,-0.6,0],[39,30,1.1,0],[88,61,0.9,0],[61,61,0.2,1],[86,62,0.7,0],[37,33,0.2,0],[69,74,0.1,0],[97,26,-1.3,1],[42,69,1,0],[59,92,0.7,0],[41,24,-0.7,1],[74,100,-1,0],[89,79,0.4,0],[91,43,-0.2,0],[88,37,-0.9,0],[40,56,0.3,1],[38,56,0.2,1],[71,89,-1.4,0],[50,94,0.9,0],[66,34,-1.3,1],[69,37,-0.9,1],[60,23,0.7,0],[53,78,0.1,0],[90,40,-0.9,0],[61,56,0.9,0],[55,43,-1,0],[40,57,-1.6,1],[54,67,1.1,0],[54,22,0.3,0],[90,72,0.9,0],[63,97,-0.7,0],[47,75,0.2,0],[91,93,-0.2,0],[97,67,-0.3,0],[94,44,0.4,0],[43,32,0.7,1],[97,81,-0.9,1],[80,52,-0.1,0],[80,64,-0.1,0],[73,28,-0.1,0],[89,54,0.2,0],[94,95,-0.7,0],[62,58,-1.1,0],[41,95,0.3,0],[94,40,0.5,1],[96,44,-0.1,0],[75,41,-0.6,1],[83,99,-1.2,0],[92,74,-0.4,0],[67,79,0.8,0],[49,94,-0.6,0],[74,41,-0.8,0],[67,48,0.4,0],[82,36,0.5,0],[66,87,-1,0],[78,23,0.3,0],[37,61,-0.3,1],[64,37,-1.5,1],[40,22,-1.3,1],[94,29,0.8,0],[80,94,-1.3,0],[56,70,0.8,0],[37,43,-0.9,0],[42,18,-1.3,1],[80,70,0.2,0],[42,22,-0.1,1],[45,93,0.2,0],[53,89,-1.5,0],[68,96,1,0],[89,46,-1.2,0],[94,88,-0.2,0],[65,88,-0.7,0],[88,87,0.3,0],[59,52,0,0],[98,100,-1.2,0],[99,94,0.8,0],[77,78,0.4,0],[47,56,-1,0],[56,84,-1.2,0],[69,36,-1,0],[36,26,-1.1,1],[92,28,-0.9,0],[43,78,-1,1],[64,70,-0.8,0],[40,32,-1.3,1],[42,69,-1.2,1],[39,100,-1.5,0],[88,78,-0.9,1],[97,51,0.7,0],[97,34,0.9,0],[77,78,0.7,0],[44,44,-1,1],[87,40,-0.8,0],[61,27,1.1,0],[50,22,0.4,1],[63,57,-1.5,0],[36,87,-0.6,1],[70,35,-1.1,1],[65,35,0.9,1],[95,50,0,0],[62,93,-0.6,0],[91,16,-1.2,1],[70,58,1,0],[36,90,-1.4,1],[50,19,-0.2,1],[68,38,-0.6,1],[82,57,-0.2,0],[96,20,-0.2,0],[47,17,-1,1],[62,72,0,0],[86,15,-1.6,1],[45,71,0,0],[94,52,0.8,0],[50,22,-0.8,1],[48,60,-1.2,1],[66,78,0.9,0],[61,100,1.1,0],[72,72,0.7,0],[51,74,-1.5,0],[54,18,-0.2,0],[46,91,-1,0],[91,57,-0.4,0],[42,83,0.8,1],[53,92,1.1,0],[61,64,0.3,0],[49,29,-0.5,0],[71,81,-0.4,0],[90,18,-1.3,1],[39,70,-1.3,0],[74,86,0.6,0],[41,79,0.2,0],[91,28,-0.5,0],[42,89,-0.6,0],[80,82,-0.7,0],[37,44,0.9,0],[47,51,-1,0],[93,48,-0.3,0],[75,16,-1.1,1],[68,27,-1,0],[58,94,-1.5,1],[47,30,0,1],[72,45,-0.5,0],[99,62,-0.6,0],[40,39,-0.5,1],[38,56,-0.1,1],[84,96,-0.8,0],[59,21,0.2,1],[77,18,-1.2,0],[56,31,0.4,0],[71,39,-1,0]];
+
+const $=s=>document.querySelector(s), root=$('#root'), dlg=$('#dialog')
+const groups=['ЭФБО-09-25','ЭФБО-10-25','ЭФБО-11-25'], courses=['Алгоритмы','Математика','Базы данных']
+const roles=['Куратор','Преподаватель','Администратор','Специалист по данным']
+const profiles=['Анна Волкова','Павел Соколов','Фёдор Рыбаков','Егор Шишлов']
+const labels=['Низкий','Повышенный','Высокий','Мало данных','Академ. отпуск']
+const palette=['#22b795','#f7ac43','#ed5973','#b7bfd2','#929ab2'],purple='#7355ee',teal='#11ad96',red=palette[2]
+const surnames='Орлов Кузнецов Беляев Соловьёв Морозов Волков Лебедев Смирнов Фролов Новиков Соколов Зайцев Егоров Васильев Крылов Власов Попов Степанов Зуев Медведев Петров Иванов Максимов Титов Карпов Марков Фомин Алексеев Гусев Лазарев Котов Громов Макаров Семёнов Белов Комаров Богданов Ильин Назаров Дмитриев Павлов Сидоров Грачёв Романов Литвинов Захаров'.split(' ')
+const firstNames=['Артём Михаил Кирилл Илья Антон Данил Никита Александр Иван Максим Алексей Дмитрий Андрей Сергей Тимур Владислав Пётр Матвей Роман Лев Марк Фёдор Константин Денис Павел Глеб Ярослав Егор'.split(' '),'София Алина Мария Дарья Варвара Виктория Ольга Анастасия Ксения Елизавета Полина Валерия Екатерина Ева Анна Александра Алиса Елена Арина Диана Ульяна Вероника Надежда Кира Ирина Татьяна'.split(' ')]
+const baseline=[[45,30,-1.1],[58,40,-.4],[92,90,.4],[null,57,-.2],[81,72,-.3],[70,70,0],[55,66,-.7],[94,91,.6],[52,36,-1.2],[51,38,-.85],[61,51,-.77],[63,43,-.6],[57,54,-.9],[66,48,-.5],[79,70,-.1],[60,62,-.4],[81,82,.1],[91,72,.3],[77,69,.25],[79,54,.1],[96,99,.7],[85,61,-.4],[83,77,.15],[73,82,0],[90,87,.6],[91,69,-.3],[78,91,.4],[82,84,-.12],[74,62,-.34],[84,71,.12]]
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),seq=(k,fn)=>Array.from({length:k},(_,i)=>fn(i))
+const students=seq(90,i=>{
+ const g=Math.floor(i/30),j=i%30,f=(i+Math.floor(i/9))%2
+ return {i,g,j,id:'С-'+(101+g*100+j),name:surnames[(i*17)%45]+(i>=45?'а':'')+' '+firstNames[+(i>=45)][(i*7+f)%firstNames[+(i>=45)].length],course:j<4?0:j<7?1:j===7?0:(j+g)%3}
+})
+// Чередуем имена в списке, идентификаторы и курсы сохраняются.
+const mixed=students.map(x=>x.name)
+students.forEach((x,i)=>x.name=mixed[(i*47)%90])
+const key='supernaturali-demo-2', rnd=x=>Math.sin(x*123.42+1.1)
+const fmt=(x,n=1)=>x==null?'—':x.toFixed(n).replace('.',','),pct=x=>x==null?'—':fmt(x)+'%',sign=(x,n=1)=>(x>0?'+':'')+fmt(x,n)
+const dateObj=n=>new Date(Date.UTC(2026,11,14+n*7,12)),day=(n,style=0)=>dateObj(n).toLocaleDateString('ru-RU',{timeZone:'UTC',...([{day:'2-digit',month:'2-digit',year:'numeric'},{day:'numeric',month:'short'},{day:'numeric',month:'long',year:'numeric'}][style])}).replace(/ г\.$/,'').replace(/\.$/,'')
+const iso=n=>dateObj(n).toISOString().slice(0,10)
+function score(a,b,c){
+ const parts=[1,(75-a)/20,(65-b)/25,-c].map((x,j)=>x*model.weights[j])
+ const p=100/(1+Math.exp(-parts.reduce((x,y)=>x+y)))
+ return {a,b,c,p,parts,z:p>=70?2:p>=40?1:0}
+}
+function calc(st,n){
+ const {i,j,g}=st
+ if(j===5)return {...st,z:4,p:null}
+ if(j===3 && n>=-1)return {...st,z:3,p:null}
+ let [a,b,c]=baseline[j]
+ if(a==null)a=71
+ if(!g&&j<8&&n>=-3&&n<=0){
+  const h=n*(i%2?1:-1)
+  return {...st,...score(Math.min(100,a+5*h),Math.min(100,b+4*h),+(c+.15*h).toFixed(2))}
+ }
+ // Условные недельные изменения. Для одной и той же даты результат повторяем.
+ if(i===8&&n===-2)return {...st,...score(46,33,-1.25)}
+ if(i===8&&n===-1)return {...st,...score(48,35,-1.22)}
+ if(i===0&&n<-3){
+  const shift=Math.sin(n*1.6)*6
+  return {...st,...score(Math.round(66+shift),Math.round(49+shift),+(-.35+.22*Math.cos(n)).toFixed(2))}
+ }
+ const k=(-n)%12,shift=n<0?[0,3,-2,2,5,-1,-4,1,-3,3,0,-2][k]:Math.sin(n*1.6)*4
+ const shiftB=n<0?[0,-5,-2,-6,1,2,-5,-8,1,-4,2,1][k]:Math.cos(n*1.7)*5
+ const v=n===0?0:Math.sin(.79*n+i)*9+Math.sin(n*.4)*rnd(i)*7
+ const offset=g?Math.round(rnd(i)*7)-2*g:0
+ if(!n&&!g)return {...st,...score(a,b,c)}
+ a=clamp(Math.round(a+shift+v+offset),20,100)
+ b=clamp(Math.round(b+shiftB+v*.72+offset+5*rnd(i+n)),10,100)
+ c=+clamp(c+v*.038+rnd(i+n*5)*.28,-2,1.5).toFixed(2)
+ return {...st,...score(a,b,c)}
+}
+function initial(){return {n:0,perms:[[true,false,false],[true,false,false]],outcomes:{'0:1':1,'0:2':0,'0:4':1,'0:6':0},watch:{1:{note:'Уточнить причину пропусков и обсудить пропущенные задания.',date:'2026-12-16',status:0},8:{note:'Обсудить результаты контрольной работы.',date:'2026-12-18',status:1}},stale:false,log:[['14.12.2026','Обновление','Опубликованы прогнозы трёх учебных групп']],read:''}}
+let state=initial(),volatile=false
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.perms)&&saved.watch&&saved.outcomes&&saved.log)state=saved}catch{volatile=true}
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{volatile=true}}
+let role=0,area=0,week=state.n,page='home',selected=null,period=8,metric=0,report=0,threshold=40,menu='',mobile=false,logged=true
+const defaultList=()=>({q:'',zone:'all',sort:'p',asc:false,trend:'all',pg:0})
+let filters=defaultList(),status='all'
+const scope=()=>[groups,courses][role]?.[area],allowed=()=>role<2&&state.perms[role][area],within=st=>allowed()&&st?.[role?'course':'g']===area
+const recent=()=>seq(period,k=>week-period+k+1),subset=()=>students.filter(within),eligible=v=>v.p!=null,signal=v=>v.p>=40
+const dataAt=n=>subset().map(st=>calc(st,n))
+const mean=(a,k)=>a.length?a.reduce((sum,v)=>sum+v[k],0)/a.length:null
+function summary(n){
+ const rows=dataAt(n),ok=rows.filter(eligible),count=labels.map((_,z)=>rows.filter(v=>v.z===z).length)
+ return {n,total:rows.length,count,marked:count[1]+count[2],p:mean(ok,'p'),a:mean(ok,'a'),b:mean(ok,'b'),c:mean(ok,'c'),missing:count[3]+count[4]}
+}
+function comparisons(start=week-1){
+ return dataAt(week).map(v=>{
+  const old=calc(v,start),comparable=eligible(v)&&eligible(old)
+  return {...v,old,diff:comparable?v.p-old.p:null,entered:comparable&&signal(v)&&!signal(old),left:comparable&&!signal(v)&&signal(old)}
+ })
+}
+function matrix(pairs,bound=40){
+ let tp=0,fp=0,fn=0,tn=0
+ for(const [p,y] of pairs){if(p>=bound)y?tp++:fp++;else y?fn++:tn++}
+ const ratio=(a,b)=>b?a/b:null
+ return {tp,fp,fn,tn,total:pairs.length,f1:ratio(2*tp,2*tp+fp+fn),precision:ratio(tp,tp+fp),recall:ratio(tp,tp+fn),accuracy:ratio(tp+tn,pairs.length)}
+}
+const testPred=testSet.map(([a,b,c,y])=>[score(a,b,c).p,y])
+function outcomeValue(st,n){
+ const y=state.outcomes[n+':'+st.i]
+ if(y===-1)return null
+ if(y!=null)return y
+ if(n<0&&(st.i-n)%3!==1)return +(calc(st,n).p>50+40*rnd(st.i*14+n))
+ return null
+}
+function quality(n){
+ const pairs=[]
+ students.forEach(st=>{
+  const v=calc(st,n),y=outcomeValue(st,n)
+  if(!eligible(v))return
+  if(y!=null)pairs.push([v.p,y])
+
+ })
+ return matrix(pairs)
+}
+const now=()=>new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})
+function record(kind,text){state.log.unshift([now(),kind,text]);state.log.length=Math.min(160,state.log.length);persist()}
+
+
+
+// Простые SVG-графики строятся из тех же недельных срезов, что и таблицы.
+let chartId=0
+const dot=color=>`<i class="dot" style="--tone:${color}"></i>`
+function curve(points){
+ return points.map(([x,y],i)=>{
+  if(!i)return `M${x} ${y}`
+  const [u,v]=points[i-1],k=(x-u)*.42
+  return `C${u+k} ${v} ${x-k} ${y} ${x} ${y}`
+ }).join(' ')
+}
+function seriesPath(points,col,end,thin=false){
+ const path=curve(points),id='gr'+(++chartId)
+ return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${col}" stop-opacity="${thin?.17:.18}"/><stop offset="1" stop-color="${col}" stop-opacity=".005"/></linearGradient></defs><path fill="url(#${id})" d="${path} L${points.at(-1)[0]} ${end} H${points[0][0]}Z"/><path fill="none" stroke="${col}" stroke-width="${thin?1.8:2.6}" vector-effect="non-scaling-stroke" stroke-linecap="round" d="${path}"/>`
+}
+function spark(arr,color,small=false){
+ const min=Math.min(...arr),max=Math.max(...arr)
+ const pts=arr.map((x,i)=>[2+96*i/(arr.length-1),max===min?20:35-29*(x-min)/(max-min)])
+ return `<svg aria-hidden="true" class="${small?'micro':'spark'}" viewBox="0 0 100 42" preserveAspectRatio="none">${seriesPath(pts,color,42,true)}</svg>`
+}
+const metrics=[['a','Посещаемость',purple],['b','Активность',teal],['p','Средний риск',purple],['c','Изменение балла','#347bdb']]
+function chart(rows,series,kind='line',small=false){
+ return `<div class="chartBox" data-plot="${esc(JSON.stringify({rows,series,kind,small}))}"></div>`
+}
+function drawPlots(){
+ document.querySelectorAll('[data-plot]').forEach(box=>{
+ const {rows,series,kind,small}=JSON.parse(box.dataset.plot),bar=kind==='bar',w=Math.max(230,box.clientWidth),h=small?166:w<410?174:innerWidth>=1550?235:198
+ const l=43,r=23,t=11,b=h-29
+ const nums=series.flatMap(([k])=>rows.map(row=>row[k])).filter(x=>x!=null)
+ const isGrade=series[0][0]==='c',unit=bar||isGrade?'':'%'
+ if(!nums.length&&!bar){box.innerHTML='<div class="empty">Нет оценок за этот период</div>';return}
+ const grid=isGrade?.25:5
+ const bottom=bar?0:Math.max(isGrade?-3:0,Math.floor((Math.min(...nums)-grid*.5)/grid)*grid)
+ const top=bar?Math.max(...rows.map(row=>row.total)):Math.min(isGrade?3:100,Math.ceil((Math.max(...nums)+grid*.5)/grid)*grid)
+ const range=top-bottom||1,step=(w-l-r)/(rows.length-(bar?0:1))
+ const x=i=>l+step*(i+(bar?.5:0)),y=n=>b-(b-t)*(n-bottom)/range
+ let svg='',hit=''
+ const intervals=bar?3:isGrade?4:range===30?3:4
+ for(let i=0;i<=intervals;i++){
+  const v=bottom+range*i/intervals,yy=y(v)
+  svg+=`<path d="M${l} ${yy} H${w-r}" stroke="#e6e8f2" stroke-dasharray="${i?'4 4':'0'}"/><text x="${l-8}" y="${yy+4}" text-anchor="end">${fmt(v,isGrade?2:v%1?1:0)+unit}</text>`
+ }
+ if(!bar)for(const [k,label,col] of series){
+  const points=rows.map((row,j)=>row[k]==null?null:[x(j),y(row[k])])
+  for(let i=0;i<points.length;){
+   if(!points[i]){i++;continue}
+   let j=i+1;while(points[j])j++
+   if(j-i>1)svg+=seriesPath(points.slice(i,j),col,b)
+   i=j
+  }
+  svg+=points.filter(Boolean).map(([u,v])=>`<circle cx="${u}" cy="${v}" r="3.7" fill="white" stroke="${col}" stroke-width="2.2"/>`).join('')
+ }
+ rows.forEach((row,i)=>{
+  const xx=x(i),date=day(row.n,1),bw=Math.min(48,step*.64)
+  if(bar){
+   let cum=0
+   series.forEach(([k,label,col])=>{
+    const val=row[k]
+    cum+=val
+    if(val)svg+=`<rect x="${xx-bw/2}" y="${y(cum)}" width="${bw}" height="${Math.max(1,y(0)-y(val)-1)}" rx="3" fill="${col}"/>`
+   })
+  }
+  if(step>=51||i===rows.length-1||i%(Math.ceil(52/step))===0&&i<rows.length-1&&w-r-xx>=45)
+   svg+=`<text x="${xx}" y="${h-6}" text-anchor="middle">${date}</text>`
+  const title=day(row.n)+'\n'+series.map(([k,name])=>name+' · '+(row[k]==null?'—':fmt(row[k],bar?0:isGrade?2:1)+unit)).join('\n')
+  const left=Math.max(l-7,xx-step/2),right=Math.min(w-r+7,xx+step/2)
+  hit+=`<rect class="hit" tabindex="0" aria-label="${esc(title)}" data-tip="${esc(title)}" x="${left}" y="0" width="${right-left}" height="${b+2}"/>`
+ })
+ box.innerHTML=`<svg class="plot${small?' small':''}" viewBox="0 0 ${w} ${h}" role="group" aria-label="Динамика за ${rows.length} нед.">${svg+hit}</svg>`
+ })
+}
+function chartCard(hist,mode=metric,person=false){
+ const sets=[[metrics[0],metrics[1]],[['p',person?'Оценка риска':'Средний риск',purple]],[metrics[3]]],series=sets[mode]
+ return `<section class="card"><div class="between chartTop"><h2>${person?'Динамика студента':'Динамика показателей'}</h2>${choice('period',period,[4,8,12].map(x=>[x,x+' нед.']),'Период','',true)}</div>
+ <div class="between lineLegend"><div class="legend">${series.map(([k,t,c])=>`<span>${dot(c)}${t}</span>`).join('')}</div>${choice(person?'personalMetric':'metric',mode,[[0,'Учёба'],[1,'Риск'],[2,'Балл']],'Показатель','',true,true)}</div>${chart(hist,series)}</section>`
+}
+function distribution(cur){
+ const segs=[0,1,2,3],total=cur.total
+ const counts=[...cur.count.slice(0,3),cur.missing]
+ let offset=0
+ const sectors=segs.map(i=>{
+  const len=counts[i]*100/total
+  const el=len?`<circle cx="100" cy="100" r="83" fill="none" stroke="${palette[i]}" stroke-width="23" pathLength="100" stroke-dasharray="${Math.max(.1,len-.8)} 100" stroke-dashoffset="${-offset}" transform="rotate(-90 100 100)"/>`:''
+  offset+=len;return el
+ }).join('')
+ return `<section class="card dist"><div class="between chartTop"><h2>Зоны риска</h2>${iconButton('Info','help','Как читать зоны риска')}</div>
+ <div class="donutwrap"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true">${sectors}</svg><div><b>${total}</b><small>студентов</small></div></div>
+ <div class="donutlegend">${[2,1,0,3].map(i=>`<button data-act="zone" data-v="${i===3?'missing':i}">${dot(palette[i])}${i===3?'Без оценки':labels[i]}<b>${counts[i]}</b></button>`).join('')}</div></div>
+ <div class="between cardbottom"><span>В зоне риска <b>${cur.marked} из ${total}</b></span>${button('К списку','zone','ArrowRight','text','risk',true)}</div></section>`
+}
+
+
+
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icon=(n,s=18)=>n?`<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`:''
+const button=(label,act,ic='',cls='btn',v='',last=false)=>`<button class="${cls}" data-act="${act}" data-v="${esc(v)}">${last?'':icon(ic,cls==='text'?15:16)}${label}${last?icon(ic,16):''}</button>`
+const iconButton=(ic,act,title,v='',cl='')=>`<button class="ico ${cl}" title="${esc(title)}" aria-label="${esc(title)}" data-act="${act}" data-v="${v}">${icon(ic,18)}</button>`
+const choice=(key,val,opts,name,ic='',tiny=false,flat=false)=>`<label class="choice ${tiny?'tiny':''} ${flat?'flat':''}">${icon(ic,16)}${esc(opts.find(([k])=>String(k)===String(val))?.[1]??name)}${icon('ChevronDown',14)}<select data-change="${key}" aria-label="${name}">${opts.map(([i,t])=>`<option value="${esc(i)}" ${String(i)===String(val)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+const tabs=(which,selected,arr)=>`<div class="tabbar">${arr.map((v,i)=>button(v,which,'',i===selected?'on':'',i)).join('')}</div>`
+const colors=[['#6444d9','#efebff'],['#157867','#ddf7ee'],['#bc3e61','#ffe7ef'],['#2466bf','#e1edff'],['#95591c','#fff0d7'],['#7e429f','#f2e3fc']]
+const tone=i=>`--tone:${colors[i][0]};--tint:${colors[i][1]}`
+function avatar(name,i){
+ const [c,b]=colors[(i*5+i%3)%colors.length]
+ return `<span class="avatar" style="--av:${c};--ab:${b}">${name.split(' ').map(x=>x[0]).join('')}</span>`
+}
+const person=v=>`<button class="person" data-act="student" data-v="${v.i}">${avatar(v.name,v.i)}<span>${v.name}<small>${v.id}${role===1?' · '+groups[v.g]:''}</small></span></button>`
+const badge=z=>`<span class="tag" style="--tone:${['#088268','#a6600c','#d53558','#687890','#687890'][z]};--tint:${['#e2f8f0','#fff3dc','#ffe9ef','#eef1f8','#eef1f8'][z]}">${dot(palette[z])}${labels[z]}</span>`
+const delta=(v,positive=false,suffix=' п. п.',precision=1)=>{
+ if(v==null)return '<span class="neutral">—</span>'
+ v=+v.toFixed(precision)
+ return `<span class="change ${!v?'neutral':(v>0)===positive?'down':'up'}">${icon(!v?'Minus':v>0?'ArrowUpRight':'ArrowDownRight',14)}${fmt(Math.abs(v),precision)}${suffix}</span>`
+}
+const cardStat=(title,ic,toneIndex,value,desc='',points=null,col=purple,action='',v='')=>{
+ const tag=action?'button':'div'
+ return `<${tag} class="stat" ${action?`data-act="${action}" data-v="${v}"`:''}><div class="metricHead"><span class="tile" style="${tone(toneIndex)}">${icon(ic,18)}</span>${title}</div><strong>${value}</strong>${points?spark(points,col):''}${desc?`<small>${desc}</small>`:''}</${tag}>`
+}
+function summaryCards(hist){
+ const last=hist.at(-1),prev=hist.at(-2),each=k=>hist.map(v=>v[k])
+ return `<div class="grid4">
+ ${cardStat('Всего студентов','Users',0,last.total,`${last.total-last.missing} с оценкой риска`,null,purple,'zone','all')}
+ ${cardStat('В зоне риска','TriangleAlert',2,last.marked,delta(last.marked-prev.marked,false,'',0)+' за неделю',each('marked'),red,'zone','risk')}
+ ${cardStat('Посещаемость','CalendarCheck',1,pct(last.a),delta(last.a-prev.a,true),each('a'),teal,'attendance')}
+ ${cardStat('Средний риск','Activity',0,pct(last.p),delta(last.p-prev.p),each('p'),purple,'trends')}
+ </div>`
+}
+const navItems=[['home','Обзор','LayoutDashboard'],['list','Студенты','Users'],['watch','Наблюдение','Bookmark'],['reports','Отчёты','ChartNoAxesCombined'],['quality','Качество модели','Gauge'],['threshold','Пороги риска','FlaskConical'],['admin','Обновления','RefreshCw'],['rights','Доступы','ShieldCheck'],['log','Журнал событий','ListChecks']]
+const pagesFor=()=>[['home','list','watch','reports'],['home','list','reports'],['admin','rights','log'],['quality','threshold']][role]
+const brand=`<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 12 20 2l19 10-19 10Z" fill="#b8abff"/><path d="m1 20 6-3 13 7 13-7 6 3-19 10Z" fill="#927bff"/><path d="m1 28 6-3 13 7 13-7 6 3-19 10Z" fill="#7052fa"/></svg>Supernaturali</div>`
+function sidebar(){
+ const watched=role===0?subset().filter(v=>state.watch[v.i]).length:0
+ return `${mobile?'<div class="scrim" data-act="mobile"></div>':''}<aside class="${mobile?'open':''}">${brand}<div class="caption">Рабочая область</div><nav>
+ ${navItems.filter(([id])=>pagesFor().includes(id)).map(([id,label,ic])=>`<button data-act="page" data-v="${id}" class="${page===id?'on':''}">${icon(ic,19)}${label}${id==='watch'&&watched?`<em>${watched}</em>`:''}</button>`).join('')}</nav>
+ <div class="caption">Материалы</div><nav><a href="Note.pdf" target="_blank" rel="noopener">${icon('FileText',19)}Записка${icon('ArrowUpRight',14)}</a>${button('О модели','help','CircleHelp','')}</nav>
+ <div class="tail"><div class="demo"><svg width="110" height="103" viewBox="0 0 105 105">${seq(11,j=>`<ellipse cx="90" cy="53" rx="${16+2.8*j}" ry="52" fill="none" stroke="#9e8aff" stroke-width=".85" transform="rotate(${j*9} 90 53)"/>`).join('')}</svg><b>Демо-режим</b><p>Все данные<br>вымышлены</p></div>
+ <nav>${button('Сбросить демо','reset','RotateCcw','')}${button('Выйти','logout','LogOut','')}</nav>
+ <div class="campus">${icon('GraduationCap',25)}<div>РТУ МИРЭА<small>Проектная деятельность</small></div></div></div></aside>`
+}
+function roleOption(i,entry=false){
+ return `<button data-act="role" data-v="${i}" class="person ${i===role&&!entry?'on':''}">${avatar(profiles[i],i)}<span>${roles[i]}<small>${profiles[i]}</small></span><span class="push">${icon(entry?'ChevronRight':i===role?'Check':'',17)}</span></button>`
+}
+function notes(){
+ const arr=[]
+ if(state.stale)arr.push(['TriangleAlert','Сбой обновления','Сохранён прогноз от '+day(state.n),'close'])
+ if(allowed()){
+  const vals=comparisons()
+  const entrants=vals.filter(v=>v.entered)
+  if(entrants.length)arr.push(['TrendingUp','Новые случаи риска',entrants.length+' за неделю · '+day(week),'new'])
+  const count=vals.filter(v=>v.z===3).length
+  if(count)arr.push(['CircleAlert','Неполные сведения','Нет оценки из-за пропусков в данных · '+count,'noData'])
+  if(!role){
+   const plans=vals.filter(v=>state.watch[v.i]?.status===0).length
+   if(plans)arr.push(['CalendarClock','Запланированы беседы','Открытых записей · '+plans,'plans'])
+  }
+ }
+ if(role===2)arr.push(['ListChecks','Последние события',state.log[0][2],'logs'])
+ if(role===3)arr.push(['Gauge','Обновление отчёта','Фактических исходов за неделю · '+quality(week).total,'quality'])
+ return arr
+}
+const noticeKey=()=>[role,area,week,JSON.stringify(notes())].join('/')
+function header(){
+ const panel=menu==='roles'?`<div class="panel"><h3>Сменить демо-роль</h3>${roles.map((_,i)=>roleOption(i)).join('')}<p class="sub">Вход имитируется локально. Пароль не нужен.</p></div>`:menu==='bell'?`<div class="panel"><h3>Уведомления</h3>${notes().map(([ic,t,d,act])=>`<button data-act="${act}">${icon(ic)}<span>${t}<small style="display:block">${esc(d)}</small></span></button>`).join('')||'<p class="sub">Нет новых уведомлений</p>'}</div>`:''
+ return `<header>${iconButton('Menu','mobile','Меню','','mobile')}<div class="context">${icon(role<2?'GraduationCap':role===2?'Settings2':'Gauge',22)}${role<2?`<span>${role?'Дисциплина':'Группа'}</span>${choice('area',area,(role?courses:groups).map((g,i)=>[i,g]),role?'Дисциплина':'Группа','',false,true)}`:`<b>${roles[role]}</b>`}</div>
+ <button title="Уведомления" aria-label="Уведомления" class="ico push" data-act="bell">${icon('Bell',20)}${state.read!==noticeKey()&&notes().length?'<i class="ping"></i>':''}</button><div class="divider"></div>
+ <button class="user" data-act="roles" aria-label="Сменить роль" title="Сменить роль">${avatar(profiles[role],role)}<div>${profiles[role]}<small>${roles[role]}</small></div>${icon('ChevronDown',16)}</button>${panel}</header>`
+}
+const weekSelector=()=>choice('week',week,seq(Math.max(12,state.n-week+1),i=>[state.n-i,day(state.n-i,2)]),'Неделя','CalendarDays')
+function heading(title,description='',buttons=''){
+ return `<div class="between heading"><div><h1>${title}</h1>${description?`<p>${description}</p>`:''}</div><div class="options">${buttons}</div></div>`
+}
+const exportBtn=(label='Экспорт CSV')=>button(label,'csv','Download','btn primary')
+const empty=(title,desc='',extra='')=>`<div class="empty">${icon('FolderOpen',30)}<h3>${title}</h3><small>${desc}</small>${extra}</div>`
+const table=(cols,rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+function loginView(){
+ return `<div class="login"><div>${brand}<section class="card stack"><h1>Вход в сервис</h1><p class="sub">Выберите демо-роль для работы с вымышленными данными.</p>${roles.map((_,i)=>roleOption(i,true)).join('')}</section></div></div>`
+}
+function render(top=false){
+ if(top)$('#toast').textContent=''
+ $('#tip').hidden=true
+ chartId=0
+ if(!logged){root.innerHTML=loginView();return}
+ if(!pagesFor().includes(page))page=pagesFor()[0]
+ const blocked=role<2&&!allowed()
+ if(blocked||!within(students[selected]))selected=null
+ const view=blocked?`<div class="card">${empty('Доступ запрещён',`Нет назначения на ${role?'дисциплину':'группу'} «${scope()}». Попытка записана в журнал.`,button('Ко входу','logout','ArrowLeft'))}</div>`:selected!=null?detail():({home,list,watch,reports,quality:qualityPage,threshold:thresholdPage,admin,rights,log:logPage}[page])()
+ root.innerHTML=`${sidebar()}<div class="content">${header()}<main>
+ ${volatile?'<div class="signal">Хранилище браузера недоступно. Изменения сохраняются до закрытия вкладки.</div>':''}
+ ${state.stale?`<div class="signal">${icon('TriangleAlert')}Сбой обновления. Последний полный прогноз от ${day(state.n)}. Данные могут устареть.</div>`:''}
+ ${role!==2&&week!==state.n?`<div class="signal info" style="margin-bottom:14px">Архивная неделя от ${day(week)}.${button('К текущей неделе','latest','','text push')}</div>`:''}
+ <p class="printOnly">Supernaturali · ${scope()||roles[role]} · ${day(week)} · Учебные данные</p>${view}</main></div>`
+ drawPlots()
+ if(top)window.scrollTo(0,0)
+}
+
+
+
+const flowLabels=[['all','Любая динамика'],['up','Риск вырос'],['down','Риск снизился'],['new','Вошли в зону риска'],['left','Вышли из зоны риска']]
+const zones=[['all','Все зоны'],['risk','В зоне риска'],['2','Высокий'],['1','Повышенный'],['0','Низкий'],['missing','Без оценки'],['3','Мало данных'],['4','Академ. отпуск']]
+function filtered(){
+ const {q,zone,sort,asc,trend}=filters
+ const query=q.toLowerCase().replace(/ё/g,'е').trim()
+ return comparisons().filter(v=>{
+ const hay=(v.name+' '+v.id+' '+v.id.replace('С','C')).toLowerCase().replace(/ё/g,'е')
+ return hay.includes(query)&&(zone==='all'||zone==='risk'&&signal(v)||zone==='missing'&&!eligible(v)||String(v.z)===zone)&&
+ (trend==='all'||trend==='new'&&v.entered||trend==='left'&&v.left||trend==='up'&&v.diff>0||trend==='down'&&v.diff<0)
+ }).sort((v,u)=>{
+ const a=v[sort],b=u[sort]
+ if(a==null||b==null)return (a==null)-(b==null)
+ return (asc?1:-1)*(typeof a==='string'?a.localeCompare(b,'ru'):a-b)
+ })
+}
+const riskTop=()=>comparisons().filter(signal).sort((a,b)=>b.p-a.p)
+function grid(vals,short=false){
+ if(!vals.length)return empty(short?'Нет студентов в зоне риска':'Совпадений нет',short?'Для выбранной недели нет сигналов от 40%.':'Измените поиск или фильтры.',short?'':button('Сбросить фильтры','clear'))
+ const cols=[['Студент','name',''],['Зона риска','z','narrowHide'],['Риск','p',''],['За неделю','diff',''],['Посещаемость','a','narrowHide'],['Активность','b','sideHide'],short?['8 недель','','']:['Δ балла','c','sideHide'],['','','narrowHide']]
+ const th=cols.map(([title,key,cls])=>`<th class="${cls}">${short||!key?title:button(title,'sort',key===filters.sort?filters.asc?'ArrowUp':'ArrowDown':'ArrowUpDown',key===filters.sort?'sorted':'',key,true)}</th>`).join('')
+ return `<div class="scroll"><table class="${short?'compact':''}"><thead><tr>${th}</tr></thead><tbody>${vals.map(v=>{
+ const hist=short?seq(8,i=>calc(v,week-7+i).p):[]
+ return `<tr data-open="${v.i}"><td>${person(v)}</td><td class="narrowHide">${badge(v.z)}</td>
+ <td><div class="pair"><span class="riskNum" style="color:${['#13836d','#b06912','#df4061'][v.z]||'#80879b'}">${pct(v.p)}</span>${eligible(v)?`<span class="track sideHide"><i style="width:${v.p}%;--tone:${palette[v.z]}"></i></span>`:''}</div></td>
+ <td>${delta(v.diff)}</td><td class="narrowHide">${eligible(v)?v.a+'%':'—'}</td><td class="sideHide">${eligible(v)?v.b+'%':'—'}</td>
+ ${short?`<td>${hist.every(x=>x!=null)?spark(hist,v.diff>0?red:teal,true):'—'}</td>`:`<td class="sideHide">${v.c==null?'—':sign(v.c,2)}</td>`}
+ <td class="right narrowHide">${!role&&!short?iconButton('Bookmark','observe',state.watch[v.i]?'Изменить наблюдение':'Добавить в наблюдение',v.i,state.watch[v.i]?'watch':''):`<span class="neutral" style="display:inline-block">${icon('ChevronRight',16)}</span>`}</td></tr>`
+ }).join('')}</tbody></table></div>`
+}
+function home(){
+ const hist=recent().map(summary),cur=hist.at(-1),risks=riskTop()
+ return heading(role?'Обзор дисциплины':'Обзор группы',`Мониторинг успеваемости и академического риска`,weekSelector()+button('Открыть отчёты','page','ChartNoAxesCombined','btn primary','reports'))+
+ `<div class="stack">${summaryCards(hist)}<div class="split">${chartCard(hist)}${distribution(cur)}</div>
+ <section class="card edge"><div class="between pad"><div class="pair"><h2>Студенты в зоне риска</h2><span class="badge">${risks.length}</span></div>${button('Все студенты','zone','ArrowRight','text','all',true)}</div>${grid(risks.slice(0,5),true)}
+ ${risks.length>5?`<div class="foot">${button('Показать всех в зоне риска','zone','ChevronRight','text','risk',true)}</div>`:''}</section>
+ <p class="smallnote">Показатели рассчитаны по студентам с полной записью. В зону риска входят оценки от 40%. Все имена и данные вымышлены.</p></div>`
+}
+function listBody(){
+ const all=filtered(),pages=Math.ceil(all.length/10)
+ filters.pg=clamp(filters.pg,0,Math.max(0,pages-1))
+ const start=filters.pg*10
+ return grid(all.slice(start,start+10))+`<div class="foot between"><span>${all.length?`${start+1}–${Math.min(start+10,all.length)} из ${all.length}`:'Нет результатов'}</span><div class="pager">${seq(pages,i=>button(i+1,'pg','',filters.pg===i?'on':'',i)).join('')}</div></div>`
+}
+function list(){
+ return heading('Студенты',`${scope()} · Студентов в списке — ${subset().length}`,weekSelector()+exportBtn())+`<section class="card edge">
+ <div class="toolbar row"><div class="field">${icon('Search',16)}<input type="search" id="search" value="${esc(filters.q)}" aria-label="Поиск" placeholder="Имя или номер студента"></div>
+ ${choice('zone',filters.zone,zones,'Зона риска','ListFilter')}${choice('trend',filters.trend,flowLabels,'Динамика','TrendingUp')}${button('Сбросить','clear','','text')}</div>
+ <div id="listBody">${listBody()}</div></section><p class="sub">Нажмите на название столбца, чтобы изменить сортировку. Сравнение с неделей от ${day(week-1)}.</p>`
+}
+const watchLabels=['Запланировано','В работе','Завершено']
+function watch(){
+ const all=comparisons().filter(v=>state.watch[v.i]).sort((a,b)=>state.watch[a.i].date.localeCompare(state.watch[b.i].date))
+ const shown=all.filter(v=>status==='all'||state.watch[v.i].status===+status)
+ return heading('Наблюдение',`${scope()} · План бесед и заметки куратора`,choice('status',status,[['all','Все статусы'],...watchLabels.map((x,i)=>[i,x])],'Статус')+button('Добавить','addWatch','Plus','btn primary'))+`<div class="listgrid">${shown.map(v=>{
+ const w=state.watch[v.i]
+ return `<div class="card stack"><div class="between">${person(v)}${badge(v.z)}</div>
+ <div class="between"><span class="pair">${icon('CalendarDays',16)}${w.date.split('-').reverse().join('.')}</span><span class="tag" style="${tone([3,0,1][w.status])}">${watchLabels[w.status]}</span></div>
+ <p class="noteText">${esc(w.note||'Пока нет заметки')}</p><div class="between cardbottom">${button('Изменить запись','observe','NotepadText','text',v.i)}${button('Карточка','student','ArrowRight','text',v.i,true)}</div></div>`}).join('')||`<div class="card">${empty('Здесь пока нет записей','Добавьте студента из его карточки или выберите в списке.',button('Выбрать студента','addWatch','Plus'))}</div>`}</div><p class="sub">Список наблюдения общий для всех недель этой группы. Заметки хранятся только в этом браузере. Не вводите реальные персональные данные.</p>`
+}
+let personalMetric=1
+function detail(){
+ const v=calc(students[selected],week),was=calc(v,week-1),y=outcomeValue(v,week),hist=recent().map(n=>({...calc(v,n),n})),w=state.watch[v.i]
+ const skip=!eligible(v)
+ return button(({home:'К обзору',list:'К списку',reports:'К отчётам',watch:'К наблюдению'})[page],'back','ArrowLeft','back')+
+ `<div class="between heading detailHeading"><div class="pair">${avatar(v.name,v.i)}<div><h1>${v.name}</h1><p>${v.id} · ${groups[v.g]} · ${courses[v.course]}</p></div></div>
+ <div class="options">${weekSelector()}${!role?button(w?'Наблюдение':'Наблюдать','observe','Bookmark',w?'btn lilac':'btn primary',v.i):''}</div></div>
+ <div class="stack">${skip?`<div class="signal">${icon('CircleAlert')}${v.z===4?'Академический отпуск. Прогноз не рассчитывается.':'Нет данных о посещаемости. Для оценки нужна полная запись.'}</div>`:
+ `<div class="grid4">
+ ${cardStat('Риск','Activity',v.z===2?2:v.z===1?4:1,pct(v.p),badge(v.z))}
+ ${cardStat('Посещаемость','CalendarCheck',1,v.a+'%',delta(v.a-was.a,true))}
+ ${cardStat('Активность','ChartNoAxesCombined',0,v.b+'%',delta(v.b-was.b,true))}
+ ${cardStat('Изменение балла','GraduationCap',3,sign(v.c,2),'к прошлой неделе')}</div>`}
+ ${v.z===4?'':`<div class="split">${chartCard(hist,personalMetric,true)}
+ <section class="card stack"><h2>Вклад факторов</h2>${skip?'<small>Вклад можно рассчитать только при наличии всех трёх показателей.</small>':`<div>${['Посещаемость','Активность','Изменение балла'].map((label,i)=>[label,v.parts[i+1]]).sort((a,b)=>b[1]-a[1]).map(([label,x])=>`<div class="infoRow between"><span>${label}</span><b class="${x>0?'up':'down'}">${sign(x,2)}</b></div>`).join('')}</div><p class="smallnote">Вклад в логарифм шансов. Плюс повышает оценку риска, минус снижает. Это статистические связи.</p>${button('Что, если изменить показатели?','simulate','FlaskConical','btn lilac')}`}</section></div>`}
+ ${!role&&!skip?`<section class="card between"><div><h2>Фактический исход</h2><p class="sub">${y==null?'Имитируйте окончание периода, чтобы пересчитать F1.':`Риск ${y?'':'не '}подтвердился · ${day(week)}`}</p></div><div class="options">${button('Подтвердился','outcome','Check',y===1?'btn primary':'btn',1)}${button('Не подтвердился','outcome','X',y===0?'btn primary':'btn',0)}${y==null?'':iconButton('RotateCcw','undoOutcome','Снять отметку')}</div></section>`:''}
+ ${!role&&w?`<div class="card"><div class="between"><h2>Заметка куратора</h2>${button('Изменить','observe','','text',v.i)}</div><p class="sub">${watchLabels[w.status]} · ${w.date.split('-').reverse().join('.')}</p><p class="noteText">${esc(w.note)}</p></div>`:''}
+ <section class="card edge"><div class="between pad"><h2>История по неделям</h2>${exportBtn()}</div>${table(['Неделя','Зона','Оценка','Посещаемость','Активность','Δ балла'],hist.reverse().map(u=>[day(u.n),badge(u.z),pct(u.p),pct(u.a),pct(u.b),u.c==null?'—':sign(u.c,2)]))}</section></div>`
+}
+const reportNames=['Динамика риска','Учёба','Изменения зон','Сигналы']
+function movement(){
+ const arr=comparisons(week-period+1).filter(v=>v.diff!=null)
+ return arr.filter(v=>v.z!==v.old.z).sort((a,b)=>b.diff-a.diff)
+}
+let flagFilter='all'
+const flagTypes=['Все сигналы','Высокий риск 3 недели','Рост риска от 10 п. п.','Падение посещаемости от 10 п. п.','Не хватает данных']
+function flagged(){
+ return comparisons().map(v=>{
+  const flags=[]
+  if(v.z===2&&v.old.z===2&&calc(v,week-2).z===2)flags.push(1)
+  if(v.diff>=10)flags.push(2)
+  if(eligible(v)&&eligible(v.old)&&v.old.a-v.a>=10)flags.push(3)
+  if(v.z===3)flags.push(4)
+  return {...v,flags}
+ }).filter(v=>v.flags.length&&(flagFilter==='all'||v.flags.includes(+flagFilter))).sort((a,b)=>b.p-a.p)
+}
+function signalsReport(){
+ const vals=flagged()
+ return `<section class="card stack"><div class="between"><h2>На что обратить внимание · ${vals.length}</h2>${choice('signals',flagFilter,flagTypes.map((t,i)=>[i===0?'all':i,t]),'Тип сигнала','ListFilter')}</div>
+ <p class="smallnote">Сравниваем неделю от ${day(week)} с неделей от ${day(week-1)}. Порог изменения — не менее 10 п. п. Для устойчивого высокого риска нужны три недели подряд с оценкой от 70%. Правила учебные и не меняют прогноз.</p>
+ ${vals.map(v=>`<div class="infoRow between"><div class="stack tight">${person(v)}<div class="row">${v.flags.map(k=>`<span class="tag" style="${tone(k===1||k===2?2:k===3?4:3)}">${[null,flagTypes[1],'Рост риска на '+fmt(v.diff)+' п. п.','Посещаемость −'+(v.old.a-v.a)+' п. п.',flagTypes[4]][k]}</span>`).join('')}</div></div><div class="stack tight right"><b>${pct(v.p)}</b>${!role?button(state.watch[v.i]?'Изменить':'Наблюдать','observe','Bookmark','text',v.i):''}</div></div>`).join('')||empty('Нет сигналов по этому правилу','Выберите другое условие или неделю.')}</section>`
+}
+function reportData(){
+ if(report===3)return [['Код','Студент','Неделя','Риск','Изменение риска, п. п.','Посещаемость','Изменение посещаемости, п. п.','Основания'],flagged().map(v=>[v.id,v.name,day(week),pct(v.p),fmt(v.diff),pct(v.a),v.diff==null?'—':v.a-v.old.a,v.flags.map(k=>flagTypes[k]).join(', ')])]
+ const hist=recent().map(summary)
+ if(report===2)return [['Студент','Код','Было','Стало','Изменение, п. п.','Зона в начале','Зона в конце'],movement().map(v=>[v.name,v.id,pct(v.old.p),pct(v.p),sign(v.diff),labels[v.old.z],labels[v.z]])]
+ if(report===1)return [['Неделя','Студентов с оценкой','Посещаемость','Активность','Среднее изменение балла'],hist.map(h=>[day(h.n),h.total-h.missing,pct(h.a),pct(h.b),fmt(h.c,2)])]
+ return [['Неделя','Средний риск','Высокий','Повышенный','Низкий','Мало данных','Академ. отпуск'],hist.map(h=>[day(h.n),pct(h.p),h.count[2],h.count[1],h.count[0],h.count[3],h.count[4]])]
+}
+function reports(){
+ const hist=recent().map(summary),first=hist[0],last=hist.at(-1),changes=movement(),ex=comparisons(first.n).filter(v=>v.diff==null).length
+ const series=report===0?[metrics[2]]:metrics.slice(0,2)
+ const chartTitle=report?'Показатели учёбы':'Средний риск'
+ const zoneSeries=[['low','Низкий',palette[0]],['mid','Повышенный',palette[1]],['high','Высокий',palette[2]],['missing','Без оценки',palette[3]]]
+ return heading('Отчёты',`${scope()} · ${day(report===3?week-2:first.n)} — ${day(last.n)}`,weekSelector()+iconButton('Printer','print','Печать или сохранение в PDF')+exportBtn())+`<div class="stack">
+ <div class="between">${tabs('report',report,reportNames)}${report===3?'':choice('period',period,[4,8,12].map(x=>[x,x+' нед.']),'Период','CalendarDays')}</div><h2 class="printOnly">${reportNames[report]}</h2>
+ ${report===3?signalsReport():report===2?`<div class="grid4 kpis">${cardStat('Сменили зону','Activity',0,changes.length)}${cardStat('Вошли в риск','ArrowUpRight',2,changes.filter(v=>v.entered).length)}${cardStat('Вышли из риска','ArrowDownRight',1,changes.filter(v=>v.left).length)}${cardStat('Без сравнения','CircleAlert',3,ex)}</div>
+ <p class="smallnote">Сравнение первой и последней недели. Переход между повышенным и высоким риском считается сменой зоны. Вход и выход определяются по границе 40%.</p>
+ <section class="card edge"><div class="pad"><h2>Переходы между зонами</h2></div>${changes.length?table(['Студент',day(first.n),day(last.n),'Динамика','Было','Стало'],changes.map(v=>[person(v),pct(v.old.p),pct(v.p),delta(v.diff),badge(v.old.z),badge(v.z)])):empty('Переходов нет','Попробуйте выбрать другой период.')}</section>`:
+ `<div class="grid2">${[[chartTitle,series],[report?'Изменение среднего балла':'Распределение по зонам',report?[metrics[3]]:zoneSeries]].map(([title,ss],i)=>`<section class="card stack tight"><h2>${title}</h2><div class="legend">${ss.map(([k,name,c])=>`<span>${dot(c)}${name}</span>`).join('')}</div>
+ ${chart(hist.map(h=>({...h,low:h.count[0],mid:h.count[1],high:h.count[2]})),ss,!report&&i?'bar':'line')}</section>`).join('')}</div>
+ <section class="card edge"><div class="pad"><h2>Сводка по неделям</h2><p class="sub">Средние значения по студентам с оценкой. <span class="printHidden">Нажмите на дату, чтобы открыть обзор недели.</span></p></div>
+ ${table(reportData()[0],reportData()[1].map(([label,...rest],i)=>[button(label,'date','','text',hist[i].n),...rest]).reverse())}</section>`}
+ </div>`
+}
+
+
+
+function metricGrid(m){
+ return `<div class="grid4 kpis">${cardStat('F1-score','Gauge',0,fmt(m.f1,3),'Баланс точности и полноты')}${cardStat('Precision','CircleCheck',3,pct(m.precision==null?null:100*m.precision),'Точность сигналов')}${cardStat('Recall','UserRoundCheck',1,pct(m.recall==null?null:100*m.recall),'Доля найденных случаев')}${cardStat('Accuracy','ChartPie',4,pct(m.accuracy==null?null:100*m.accuracy),'Все верные прогнозы')}</div>`
+}
+function confusion(m){
+ return table(['Прогноз','Риск подтвердился','Не подтвердился'],[['Есть риск',`<b class="down">TP · ${m.tp}</b>`,`<b class="up">FP · ${m.fp}</b>`],['Нет риска',`<b class="up">FN · ${m.fn}</b>`,`<b class="down">TN · ${m.tn}</b>`]])
+}
+function qualityPage(){
+ const m=quality(week)
+ return heading('Качество прогноза','Все группы · агрегированные данные без имён',weekSelector()+exportBtn())+`<div class="stack">
+ <div class="between"><h2>По фактическим исходам</h2><span class="badge">${m.total} из ${students.length} студентов с парой «прогноз и исход»</span></div>
+ ${metricGrid(m)}<div class="grid2"><section class="card edge"><div class="pad"><h2>Матрица ошибок</h2><p class="sub">При пороге 40% · ${day(week)}</p></div>${confusion(m)}<p class="pad smallnote">F1 = 2TP / (2TP + FP + FN). Строки без оценки или исхода исключены. Прочерк означает, что метрику нельзя вычислить.</p></section>
+ <section class="card"><div class="between"><h2>F1 по неделям</h2>${choice('period',period,[4,8,12].map(i=>[i,i+' нед.']),'Период','',true)}</div>
+ ${chart(recent().map(n=>({n,f:quality(n).f1==null?null:quality(n).f1*100})),[['f','F1 в процентах',purple]],'line',true)}</section></div>
+ <section class="card between"><div><h2>Проверка на отложенной выборке</h2><p class="sub">800 примеров для обучения, 200 для теста. При пороге 40% F1 = ${fmt(model.f1,3)}.</p></div>${button('Сравнить пороги','page','FlaskConical','btn lilac','threshold')}</section>
+ <section class="card edge"><div class="pad"><h2>История расчётов</h2><p class="sub">До 14.12.2026 показаны вымышленные исторические исходы. С этой даты учитываются исходные четыре отметки и изменения куратора.</p></div>${table(...qualityTable())}</section></div>`
+}
+function qualityTable(){
+ return [['Неделя','Пар','TP','FP','FN','TN','Precision','Recall','F1'],recent().reverse().map(n=>{const m=quality(n);return [day(n),m.total,m.tp,m.fp,m.fn,m.tn,fmt(m.precision,3),fmt(m.recall,3),fmt(m.f1,3)]})]
+}
+function trial(){
+ const m=matrix(testPred,threshold),base=matrix(testPred)
+ return `<div class="stack">${metricGrid(m)}<div class="card edge"><div class="pad"><h2>Матрица ошибок при пороге ${threshold}%</h2><p class="sub">Относительно порога 40% · ложные сигналы ${sign(m.fp-base.fp,0)}, пропуски ${sign(m.fn-base.fn,0)}</p></div>${confusion(m)}</div>
+ <div class="signal info">${icon('Info')}Меняя порог, вы сравниваете чувствительность модели на 200 тестовых примерах. Для реального подбора порога нужна отдельная выборка. Настройки прогноза и оценки студентов не меняются.</div></div>`
+}
+function thresholdPage(){
+ return heading('Пороги риска','Логистическая регрессия · отложенная синтетическая выборка',button('Вернуть 40%','thresholdReset','RotateCcw'))+
+ `<div class="stack"><section class="card stack tight"><div class="between"><h2>Порог сигнала</h2><b class="huge" id="bound">${threshold}%</b></div><input type="range" min="5" max="95" step="1" value="${threshold}" id="threshold" aria-label="Порог сигнала"><div class="between smallnote"><span>5% · больше сигналов</span><span>95% · меньше сигналов</span></div></section>
+ <div id="trial">${trial()}</div></div>`
+}
+function logTable(limit=160){
+ return `<section class="card edge"><div class="between pad"><h2>Журнал событий</h2>${limit!==160?button('Все события','page','ChevronRight','text','log',true):''}</div>${table(['Когда','Событие','Подробности'],state.log.slice(0,limit).map(([date,type,text])=>[esc(date),`<span class="tag" style="${tone(type==='Отказ'||type==='Сбой'?2:0)}">${esc(type)}</span>`,esc(text)]))}</section>`
+}
+function admin(){
+ return heading('Обновление прогнозов','Управление учебной выгрузкой')+`<div class="stack"><div class="card stack">
+ <div class="between"><div class="pair"><span class="tile" style="${tone(state.stale?2:1)}">${icon('Database')}</span><h2>Система учёта вуза</h2></div><span class="tag" style="${tone(state.stale?2:1)}">${state.stale?'Нет ответа':'Демо-источник доступен'}</span></div>
+ <div class="infoRow between"><span>Последний опубликованный срез</span><b>${day(state.n)}</b></div><div class="infoRow between"><span>Студенты и группы</span><b>90 студентов · 3 группы</b></div><p class="sub">«Следующая неделя» создаёт новый набор учебных показателей и пересчитывает риск. Сбой сохраняет прежний срез и его дату. Для восстановления опубликуйте следующую неделю.</p>
+ <div class="row">${button('Следующая неделя','next','RefreshCw','btn primary')}${button('Имитировать сбой','fail','TriangleAlert','btn danger')}</div></div>${logTable(5)}</div>`
+}
+function rights(){
+ return heading('Управление доступом','Изменения действуют при следующем открытии группы или дисциплины.')+`<div class="stack">${[groups,courses].map((a,r)=>`<section class="card edge"><div class="pad"><h2>${roles[r]} · ${profiles[r]}</h2></div>${table([r?'Дисциплина':'Группа','Состояние','Действие'],a.map((item,j)=>{
+ const enabled=state.perms[r][j]
+ return [item,`<span class="tag" style="${tone(enabled?1:2)}">${enabled?'Есть доступ':'Нет доступа'}</span>`,button(enabled?'Отозвать':'Выдать','grant',enabled?'Lock':'KeyRound','btn tiny',r+'-'+j)]
+ }))}</section>`).join('')}<p class="smallnote">Права имитируются в браузере. Администратору доступны назначения и журнал, специалисту по данным — сводные метрики.</p></div>`
+}
+function logPage(){return heading('События системы','Последние 160 событий. Дата среза указана отдельно от времени действия.',exportBtn())+logTable()}
+function modal(title,body){
+ dlg.innerHTML=`<div class="stack"><div class="between"><h2>${title}</h2>${iconButton('X','dismiss','Закрыть')}</div>${body}</div>`
+ if(!dlg.open)dlg.showModal()
+}
+function help(){
+ modal('Как работает оценка',`<p>Модель логистической регрессии оценивает риск серьёзной неуспеваемости. Она учитывает посещаемость, долю выполненных заданий и изменение среднего балла к прошлой неделе.</p>
+ ${['Менее 40%','От 40% до 70%, не включая 70%','70% и выше'].map((v,i)=>`<div class="between">${badge(i)}${v}</div>`).join('')}
+ <p class="smallnote">Пороговые значения учебные. Зоны определяются по неокруглённой оценке. Изменения долей показаны в процентных пунктах. Средние исключают студентов в отпуске и записи с пропусками.</p>
+ <p>Модель обучена на 800 синтетических записях. F1 на 200 отложенных примерах равен ${fmt(model.f1,3)}. Качество на данных вуза неизвестно. Решение о беседе принимает куратор.</p><a class="btn" href="Note.pdf#page=9" target="_blank" rel="noopener">${icon('FileText')}Аналитическая записка</a>`)
+}
+function observation(i){
+ const st=students[i],w=state.watch[i]
+ if(role!==0||!within(st))return
+ modal(w?'Наблюдение':'Добавить в наблюдение',`<div class="person">${avatar(st.name,st.i)}<span>${st.name}<small>${st.id} · ${scope()}</small></span></div>
+ <form id="watchForm" data-v="${i}" class="stack">
+ <label class="control">Дата беседы<input name="date" type="date" required value="${w?.date||iso(state.n)}"></label>
+ <label class="control">Статус<select name="status">${watchLabels.map((x,j)=>`<option value="${j}" ${w?.status===j?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="control">Заметка куратора<textarea name="note" maxlength="500" placeholder="Что обсудить со студентом?">${esc(w?.note||'')}</textarea></label>
+ <small>Используйте только вымышленные данные. Запись сохраняется в этом браузере.</small>
+ <div class="row">${w?`<button type="button" class="btn danger" data-act="remove" data-v="${i}">Удалить</button>`:''}<button type="submit" class="btn primary push">${icon('Check')}Сохранить</button></div></form>`)
+}
+function simulate(){
+ const v=calc(students[selected],week)
+ modal('Сценарий «Что, если»',`<p>${v.name} · исходный риск <b>${pct(v.p)}</b></p>
+ ${[['a','Посещаемость',0,100,1],['b','Активность',0,100,1],['c','Изменение балла',-2,2,.01]].map(([k,name,min,max,step])=>`<label class="control"><div class="between">${name}<b id="val${k}"></b></div><input type="range" id="sim${k}" min="${min}" max="${max}" step="${step}" value="${v[k]}"></label>`).join('')}
+ <div id="simResult" class="sim"></div><small>Пересчёт по тем же коэффициентам. Это иллюстрация поведения модели. Запись студента не изменяется.</small><div class="between">${button('Сбросить','simulate','RotateCcw')}${button('Готово','dismiss','','btn primary')}</div>`)
+ simulateResult()
+}
+function simulateResult(){
+ const params=['a','b','c'].map(k=>{
+  const v=+$('#sim'+k).value;$('#val'+k).textContent=k==='c'?sign(v,2):v+'%';return v
+ })
+ const v=score(...params)
+ $('#simResult').innerHTML=`<small>Оценка в сценарии</small><div class="between"><span class="huge">${pct(v.p)}</span>${delta(v.p-calc(students[selected],week).p)}${badge(v.z)}</div>`
+}
+function csv(){
+ let cols,rows
+ if(allowed()){
+  if(selected!=null){
+   cols=['Код','Студент','Неделя','Риск','Зона','Посещаемость','Активность','Изменение балла']
+   rows=recent().map(n=>{const v=calc(students[selected],n);return [v.id,v.name,day(n),pct(v.p),labels[v.z],pct(v.a),pct(v.b),fmt(v.c,2)]})
+  }else if(page==='reports')[cols,rows]=reportData()
+  else if(page==='list'){
+   cols=['Код','Студент','Группа','Дисциплина','Риск','Зона','За неделю, п. п.','Посещаемость','Активность','Изменение балла']
+   rows=filtered().map(v=>[v.id,v.name,groups[v.g],courses[v.course],pct(v.p),labels[v.z],fmt(v.diff),pct(v.a),pct(v.b),fmt(v.c,2)])
+  }
+ }else if(role===2&&page==='log'){cols=['Время','Событие','Подробности'];rows=state.log}
+ else if(role===3&&page==='quality')[cols,rows]=qualityTable()
+ if(!rows?.length)return toast('Нет данных для экспорта')
+ const data=[cols,...rows].map(row=>row.map(item=>'"'+String(item).replace(/^\+(?=\d)/,'').replaceAll('"','""')+'"').join(';')).join('\r\n')
+ const href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8;'}))
+ const a=document.createElement('a');a.href=href;a.download=`${scope()||'Supernaturali'}_${selected!=null?students[selected].id:page==='reports'?reportNames[report]:navItems.find(item=>item[0]===page)[1]}_${iso(week)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)
+ toast('CSV подготовлен · строк данных '+rows.length)
+}
+
+
+
+let toastTimer,scrollReturn=0
+const toast=t=>{const el=$('#toast');el.textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.textContent='',3300)}
+function navigate(to){
+ page=to;flagFilter='all';mobile=false;menu='';selected=null;filters=defaultList();status='all'
+}
+function switchArea(i){
+ area=i;navigate(pagesFor()[0])
+ if(role<2&&!allowed())record('Отказ',roles[role]+' · '+scope())
+}
+function resetWeek(n){
+ week=n;filters.pg=0
+ if(selected!=null&&page==='home')scrollReturn=0
+}
+function action(act,v){
+ const i=+v,was=menu
+ if(!['mobile','bell','roles'].includes(act)){menu='';mobile=false}
+ switch(act){
+  case 'mobile':mobile=!mobile;menu='';break
+  case 'roles':case 'bell':menu=was===act?'':act;mobile=false;if(act==='bell'){state.read=noticeKey();persist()}break
+  case 'dismiss':dlg.close();return
+  case 'role':role=i;logged=true;week=state.n;switchArea(0);break
+  case 'logout':logged=false;role=0;selected=null;break
+  case 'close':break
+  case 'page':navigate(v);break
+  case 'logs':navigate('log');break
+  case 'quality':navigate('quality');break
+  case 'new':navigate('list');filters.trend='new';break
+  case 'plans':navigate('watch');status='0';break
+  case 'noData':navigate('list');filters.zone='3';break
+  case 'help':render();return help()
+  case 'zone':navigate('list');filters.zone=v;break
+  case 'clear':filters=defaultList();break
+  case 'sort':filters.asc=filters.sort===v?!filters.asc:v==='name';filters.sort=v;filters.pg=0;break
+  case 'pg':filters.pg=i;break
+  case 'trends':case 'attendance':navigate('reports');report=act==='trends'?0:1;break
+  case 'report':report=i;break
+  
+  case 'student':if(!within(students[i]))return;scrollReturn=scrollY;selected=i;personalMetric=1;break
+  case 'back':selected=null;render();window.scrollTo(0,scrollReturn);return
+  case 'latest':resetWeek(state.n);break
+  case 'date':resetWeek(i);navigate('home');break
+  case 'simulate':if(selected!=null&&within(students[selected]))simulate();return
+  case 'observe':return observation(i)
+  case 'addWatch':{
+   const vals=subset().filter(v=>!state.watch[v.i])
+   return modal('Выбрать студента',vals.length?`<select id="addId" aria-label="Студент">${vals.map(st=>`<option value="${st.i}">${st.name} · ${st.id}</option>`).join('')}</select>${button('Продолжить','choose','ArrowRight','btn primary')}`:'Все студенты группы уже в списке наблюдения.')
+  }
+  case 'choose':return observation(+$('#addId').value)
+  case 'remove':if(role===0&&within(students[i])&&confirm('Удалить запись из наблюдения?')){delete state.watch[i];persist();dlg.close();toast('Запись удалена')}else return;break
+  case 'outcome':case 'undoOutcome':{
+   if(role||selected==null||!within(students[selected])||!eligible(calc(students[selected],week)))return
+   const key=week+':'+selected
+   if(act==='undoOutcome')state.outcomes[key]=-1;else state.outcomes[key]=i
+   persist();toast(act==='outcome'?'Отметка сохранена. Отчёт пересчитан.':'Отметка снята. Отчёт пересчитан.');break
+  }
+  case 'next':case 'fail':
+   if(role!==2)return
+   state.stale=act==='fail'
+   if(!state.stale){week=++state.n;record('Обновление','Срез от '+day(week)+' · 90 студентов');toast('Новая неделя опубликована')}
+   else record('Сбой','Источник недоступен после двух попыток. Сохранён срез от '+day(state.n))
+   break
+  case 'grant':{
+   if(role!==2)return
+   const [r,j]=v.split('-').map(Number)
+   const enabled=state.perms[r][j]=!state.perms[r][j]
+   record('Доступ',roles[r]+' · '+[groups,courses][r][j]+' · '+(enabled?'выдан':'отозван'))
+   toast(enabled?'Доступ выдан':'Доступ отозван');break
+  }
+  case 'thresholdReset':threshold=40;break
+  case 'reset':
+   if(!confirm('Восстановить исходные демо-данные? Изменения отметок, заметок, недель и прав будут отменены.'))return
+   state=initial();persist();week=0;role=area=report=metric=0;threshold=40;period=8;navigate('home');render(true);toast('Демо восстановлено');return
+  case 'csv':csv();return
+  case 'print':window.print();return
+ }
+ render(!['roles','mobile','bell','outcome','undoOutcome','sort','grant','report','thresholdReset','close','next','fail'].includes(act))
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]'),tr=e.target.closest('[data-open]')
+ if(t)return action(t.dataset.act,t.dataset.v)
+ if(tr)return action('student',tr.dataset.open)
+ if(menu&&!e.target.closest('.panel')&&!e.target.closest('select')){menu='';$('.panel')?.remove()}
+ if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}
+})
+document.addEventListener('change',e=>{
+ const el=e.target,k=el.dataset.change,v=el.value
+ if(!k)return
+ menu=''
+ if(k==='area')switchArea(+v)
+ if(k==='week')resetWeek(+v)
+ if(k==='zone'||k==='trend'){filters[k]=v;filters.pg=0}
+ if(k==='status')status=v
+ if(k==='signals')flagFilter=v
+ if(k==='period')period=+v
+ if(k==='metric')metric=+v
+ if(k==='personalMetric')personalMetric=+v
+ render(k==='area')
+})
+document.addEventListener('input',e=>{
+ const {id,value}=e.target
+ if(id==='search'){filters.q=value;filters.pg=0;$('#listBody').innerHTML=listBody()}
+ if(id==='threshold'){threshold=+value;$('#bound').textContent=threshold+'%';$('#trial').innerHTML=trial()}
+ if(id.startsWith('sim'))simulateResult()
+})
+dlg.addEventListener('submit',e=>{
+ e.preventDefault()
+ const i=+e.target.dataset.v
+ if(role||!within(students[i]))return
+ const f=new FormData(e.target)
+ state.watch[i]={note:f.get('note').trim(),date:f.get('date'),status:+f.get('status')}
+ status='all';persist();dlg.close();render();toast('Запись сохранена')
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&(mobile||menu)){mobile=false;menu='';render()}})
+const tip=$('#tip')
+function tipShow(e){
+ const title=e.target.dataset.tip
+ if(!title){tip.hidden=true;return}
+ const rc=e.target.getBoundingClientRect()
+ tip.innerHTML=esc(title).replaceAll('\n','<br>');tip.hidden=false
+ tip.style.left=clamp((e.clientX||rc.left)+13,6,innerWidth-tip.offsetWidth-6)+'px'
+ tip.style.top=clamp((e.clientY||rc.top)-tip.offsetHeight-7,6,innerHeight-tip.offsetHeight-6)+'px'
+}
+document.addEventListener('pointermove',tipShow)
+document.addEventListener('focusin',tipShow)
+for(const evt of ['scroll','pointerleave','focusout'])document.addEventListener(evt,()=>tip.hidden=true)
+let frame
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(drawPlots)})
+window.addEventListener('beforeprint',drawPlots);window.addEventListener('afterprint',drawPlots)
+render()
+
+
+</script></body></html>

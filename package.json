@@ -1,0 +1,7 @@
+{
+  "name": "supernaturali",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": { "build": "node src/build.cjs", "test": "node src/check.cjs" },
+  "devDependencies": { "lucide": "1.8.0", "playwright": "1.62.1" }
+}
